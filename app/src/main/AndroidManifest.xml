@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Android 11+ domyślnie ukrywa inne aplikacje. Zamiast groźnego QUERY_ALL_PACKAGES
-         prosimy tylko o widoczność aplikacji z ikoną w launcherze (potrzebne do wyboru gry). -->
+         prosimy tylko o widoczność aplikacji z ikoną w launcherze (potrzebne do znalezienia Drifta). -->
     <queries>
         <package android:name="com.spotify.music" />
         <intent>
@@ -44,7 +44,7 @@
         <service
             android:name=".ForceStopService"
             android:exported="true"
-            android:label="DriftBeat – zamykanie gry"
+            android:label="DriftBeat – zamykanie Drifta"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
