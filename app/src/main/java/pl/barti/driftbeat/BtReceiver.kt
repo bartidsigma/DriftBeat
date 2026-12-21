@@ -1,0 +1,73 @@
+package pl.barti.driftbeat
+
+import android.bluetooth.BluetoothDevice
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * Odbiornik zarejestrowany w manifeście: system budzi aplikację tylko w chwili
+ * połączenia lub rozłączenia Bluetooth. Żadnej usługi w tle, żadnego odpytywania.
+ */
+class BtReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val action = intent.action
+        val connected = action == BluetoothDevice.ACTION_ACL_CONNECTED
+        if (!connected && action != BluetoothDevice.ACTION_ACL_DISCONNECTED) return
+
+        val device: BluetoothDevice = (if (Build.VERSION.SDK_INT >= 33) {
+            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
+        }) ?: return
+        val addr = device.address ?: return
+
+        val p = Prefs(context)
+
+        // Zapisujemy każde zdarzenie, także z innych urządzeń. Widać je w aplikacji
+        // i pozwala sprawdzić, czy zdarzenia w ogóle docierają i z jakim adresem.
+        val name = try { device.name } catch (_: SecurityException) { null }
+        val time = SimpleDateFormat("dd.MM HH:mm:ss", Locale.getDefault()).format(Date())
+        p.lastEvent = (if (connected) "połączono" else "rozłączono") + ": ${name ?: "?"} ($addr), $time"
+
+        if (!p.enabled || p.devAddr.isEmpty() || !addr.equals(p.devAddr, ignoreCase = true)) return
+
+        val h = Handler(Looper.getMainLooper())
+        val now = System.currentTimeMillis()
+
+        if (connected) {
+            p.lastConnect = now
+            // Wróciłeś do auta: odwołaj oczekujące zatrzymanie gry.
+            ForceStopService.cancel()
+
+            // Samochód zgłasza kilka połączeń (audio, telefon...), więc jedno uruchomienie na minutę.
+            if (now - p.lastRun < 60_000) return
+            p.lastRun = now
+
+            // Zgaszony ekran: trzymamy procesor na chodzie i (opcjonalnie) budzimy ekran.
+            Wake.hold(context, Launcher.TOTAL_MS + 1500L, p.wakeScreen)
+            val pending = goAsync()
+            Launcher.run(context)
+            h.postDelayed({ pending.finish() }, Launcher.TOTAL_MS)
+        } else if (p.stopDrift) {
+            Wake.hold(context, 3000L + Launcher.STOP_MS + 1000L, false)
+            val pending = goAsync()
+            h.postDelayed({
+                // Krótkie przerwy w łączności nie powinny zamykać gry.
+                if (p.lastConnect > now) {
+                    pending.finish()
+                } else {
+                    Launcher.stopDrift(context)
+                    h.postDelayed({ pending.finish() }, Launcher.STOP_MS)
+                }
+            }, 3000)
+        }
+    }
+}
