@@ -250,7 +250,7 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(5), dp(12), dp(5))
         })
         header.addView(topRow)
-        header.addView(tv("Spotify i Drift startują same, gdy tylko wsiądziesz do auta.", 13f,
+        header.addView(tv("Spotify i Drift startują same, gdy tylko założysz słuchawki.", 13f,
             Color.parseColor("#FFE3EC")).apply { setPadding(0, dp(6), 0, dp(4)) })
         header.addView(SkidView(this), LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(84)
@@ -277,12 +277,12 @@ class MainActivity : Activity() {
         header.addView(masterRow)
         content.addView(header)
 
-        // ---------- Samochód
-        section(content, "Samochód")
+        // ---------- Słuchawki
+        section(content, "Słuchawki")
         val car = card(content)
         if (p.devAddr.isEmpty()) {
-            car.addView(tv("Nie wybrano auta", 18f, cWarn, true))
-            car.addView(tv("Wybierz sparowane urządzenie Bluetooth swojego auta.", 12f, cDim))
+            car.addView(tv("Nie wybrano słuchawek", 18f, cWarn, true))
+            car.addView(tv("Wybierz sparowane urządzenie Bluetooth swoich słuchawek.", 12f, cDim))
         } else {
             car.addView(tv(p.devName, 18f, cText, true))
             car.addView(tv(p.devAddr, 12f, cDim))
@@ -292,7 +292,7 @@ class MainActivity : Activity() {
             else "Ostatnie zdarzenie: ${p.lastEvent}",
             11f, cDim
         ).apply { setPadding(0, dp(10), 0, 0) })
-        fullWidth(car, styledButton(if (p.devAddr.isEmpty()) "Wybierz auto z listy" else "Zmień auto", true) {
+        fullWidth(car, styledButton(if (p.devAddr.isEmpty()) "Wybierz słuchawki z listy" else "Zmień słuchawki", true) {
             if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), 1)
             } else {
@@ -320,9 +320,9 @@ class MainActivity : Activity() {
         divider(apps)
         toggleRow(apps, "Wybudź ekran na czas startu", "Gdy telefon leży w kieszeni; ekran sam zgaśnie", p.wakeScreen) { p.wakeScreen = it }
 
-        section(content, "Po wyjściu z auta")
+        section(content, "Po zdjęciu słuchawek")
         val after = card(content)
-        toggleRow(after, "Zamknij Drift", "Zatrzymuje aplikację po rozłączeniu z autem (wyłącza też jej widgety)", p.stopDrift) { p.stopDrift = it }
+        toggleRow(after, "Zamknij Drift", "Zatrzymuje aplikację po rozłączeniu ze słuchawkami (wyłącza też jej widgety)", p.stopDrift) { p.stopDrift = it }
 
         // ---------- Uprawnienia
         section(content, "Uprawnienia")
@@ -332,7 +332,7 @@ class MainActivity : Activity() {
         val battOk = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
         val a11yOk = ForceStopService.isEnabled(this)
 
-        permRow(perms, btOk, "Bluetooth", "Potrzebne do wykrycia połączenia z autem") {
+        permRow(perms, btOk, "Bluetooth", "Potrzebne do wykrycia połączenia ze słuchawkami") {
             requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), 1)
         }
         divider(perms)
@@ -378,7 +378,7 @@ class MainActivity : Activity() {
         }
         val names = list.map { "${it.name ?: "?"} (${it.address})" }.toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle("Wybierz samochód")
+            .setTitle("Wybierz słuchawki")
             .setItems(names) { _, which ->
                 val d = list[which]
                 p.devName = d.name ?: d.address

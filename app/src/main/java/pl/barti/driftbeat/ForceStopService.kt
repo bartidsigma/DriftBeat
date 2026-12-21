@@ -50,7 +50,7 @@ class ForceStopService : AccessibilityService() {
             instance?.arm()
         }
 
-        /** Odwołanie zadania (np. wróciłeś do auta). */
+        /** Odwołanie zadania (np. znów założyłeś słuchawki). */
         fun cancel() {
             pendingPkg = null
             clickedAt = 0L

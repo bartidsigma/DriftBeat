@@ -1,15 +1,15 @@
-# DriftBeat v1.1.0
+# DriftBeat v1.2.0
 
-Aplikacja na Androida: gdy telefon połączy się z Bluetooth samochodu, sama uruchamia **Spotify** i **Drift** (własna nakładka na Spotify, repo [bartidsigma/drift](https://github.com/bartidsigma/drift)). Zbudowana na bazie Jeep Auto Launcher, bez nawigacji i Yanosika.
+Aplikacja na Androida: gdy telefon połączy się ze słuchawkami Bluetooth, sama uruchamia **Spotify** i **Drift** (własna nakładka na Spotify, repo [bartidsigma/drift](https://github.com/bartidsigma/drift)). Zbudowana z myślą o słuchawkach, bez nawigacji i Yanosika.
 
 ## Funkcje
 
-- **Start po połączeniu z autem.** Spotify rusza pierwszy (muzyka gra w tle), po chwili Drift wskakuje na pierwszy plan. Samochód zgłasza kilka połączeń naraz, więc start następuje najwyżej raz na minutę.
+- **Start po połączeniu ze słuchawkami.** Spotify rusza pierwszy (muzyka gra w tle), po chwili Drift wskakuje na pierwszy plan. Słuchawki zgłaszają kilka połączeń naraz, więc start następuje najwyżej raz na minutę.
 - **Play w Spotify (eksperymentalne).** Po uruchomieniu wysyła polecenie „odtwarzaj”.
 - **Automatyczne wykrycie Drifta.** Aplikacja szuka pakietu `com.skin.widgets`, a gdy go nie ma, aplikacji z „drift” w nazwie. Możesz też wskazać dowolną inną ręcznie.
-- **Zamknięcie Drifta po wyjściu z auta (domyślnie wyłączone, bo gasi jego widgety).** Najpierw prosi system o ubicie procesów w tle, potem (przy włączonych ułatwieniach dostępu) klika „Wymuś zatrzymanie” w Ustawieniach. Powrót do auta odwołuje zamknięcie.
+- **Zamknięcie Drifta po zdjęciu słuchawek (domyślnie wyłączone, bo gasi jego widgety).** Najpierw prosi system o ubicie procesów w tle, potem (przy włączonych ułatwieniach dostępu) klika „Wymuś zatrzymanie” w Ustawieniach. Ponowne połączenie słuchawek odwołuje zamknięcie.
 - **Praca przy wyłączonym ekranie.** Na czas startu krótko trzyma procesor na chodzie i opcjonalnie wybudza ekran na kilka sekund.
-- **Diagnostyka.** W sekcji „Samochód” widać ostatnie zdarzenie Bluetooth. Przyciski w sekcji „Test” uruchamiają i zatrzymują wszystko bez wsiadania do auta.
+- **Diagnostyka.** W sekcji „Słuchawki” widać ostatnie zdarzenie Bluetooth. Przyciski w sekcji „Test” uruchamiają i zatrzymują wszystko bez zakładania słuchawek.
 
 ## Instalacja
 
@@ -18,7 +18,7 @@ Pobierz najnowszy `.apk` z zakładki **Releases** i zainstaluj. Kolejne wersje i
 ## Konfiguracja
 
 1. W sekcji „Uprawnienia” przy każdej pozycji z bursztynową kropką dotknij „Przyznaj”.
-2. W sekcji „Samochód” wybierz swoje auto z listy sparowanych urządzeń.
+2. W sekcji „Słuchawki” wybierz swoje słuchawki z listy sparowanych urządzeń.
 3. W sekcji „Po połączeniu” sprawdź, czy wykryto Drifta. Jeśli nie, wybierz go ręcznie.
 4. Upewnij się, że przełącznik „Automatyka” jest włączony i dotknij „Uruchom teraz”, żeby przetestować.
 

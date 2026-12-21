@@ -108,7 +108,7 @@ object Launcher {
      * 2) kliknięcie "Wymuś zatrzymanie" w Ustawieniach przez ForceStopService.
      *
      * Ekran Ustawień da się obsłużyć tylko przy włączonym i odblokowanym ekranie. Jeśli telefon
-     * jest zgaszony lub zablokowany (zwykle tuż po wyjściu z auta), zadanie czeka do odblokowania.
+     * jest zgaszony lub zablokowany (zwykle tuż po zdjęciu słuchawek), zadanie czeka do odblokowania.
      */
     fun stopDrift(ctx: Context) {
         val app = ctx.applicationContext

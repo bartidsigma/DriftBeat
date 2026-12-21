@@ -44,10 +44,10 @@ class BtReceiver : BroadcastReceiver() {
 
         if (connected) {
             p.lastConnect = now
-            // Wróciłeś do auta: odwołaj oczekujące zatrzymanie Drifta.
+            // Słuchawki znów połączone: odwołaj oczekujące zatrzymanie Drifta.
             ForceStopService.cancel()
 
-            // Samochód zgłasza kilka połączeń (audio, telefon...), więc jedno uruchomienie na minutę.
+            // Słuchawki zgłaszają kilka połączeń (audio, rozmowy...), więc jedno uruchomienie na minutę.
             if (now - p.lastRun < 60_000) return
             p.lastRun = now
 
