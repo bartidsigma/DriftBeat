@@ -250,7 +250,7 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(5), dp(12), dp(5))
         })
         header.addView(topRow)
-        header.addView(tv("Muzyka i drift startują same, gdy tylko wsiądziesz do auta.", 13f,
+        header.addView(tv("Spotify i Drift startują same, gdy tylko wsiądziesz do auta.", 13f,
             Color.parseColor("#FFE3EC")).apply { setPadding(0, dp(6), 0, dp(4)) })
         header.addView(SkidView(this), LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(84)
@@ -310,19 +310,19 @@ class MainActivity : Activity() {
         divider(apps)
         val drift = Launcher.driftApp(this)
         val driftSub = when {
-            drift == null -> "Nie znaleziono gry. Wybierz aplikację poniżej."
-            p.driftPkg.isEmpty() -> "${drift.label} (wykryta automatycznie)"
+            drift == null -> "Nie znaleziono Drifta. Wybierz aplikację poniżej."
+            p.driftPkg.isEmpty() -> "${drift.label} (wykryty automatycznie)"
             else -> drift.label
         }
         toggleRow(apps, "Drift", driftSub, p.drift) { p.drift = it }
-        fullWidth(apps, styledButton("Wybierz grę lub aplikację", false) { pickApp() }, 4)
+        fullWidth(apps, styledButton("Wybierz inną aplikację zamiast Drifta", false) { pickApp() }, 4)
         space(apps, 6)
         divider(apps)
         toggleRow(apps, "Wybudź ekran na czas startu", "Gdy telefon leży w kieszeni; ekran sam zgaśnie", p.wakeScreen) { p.wakeScreen = it }
 
         section(content, "Po wyjściu z auta")
         val after = card(content)
-        toggleRow(after, "Zamknij grę drift", "Zatrzymuje aplikację po rozłączeniu z autem", p.stopDrift) { p.stopDrift = it }
+        toggleRow(after, "Zamknij Drift", "Zatrzymuje aplikację po rozłączeniu z autem (wyłącza też jej widgety)", p.stopDrift) { p.stopDrift = it }
 
         // ---------- Uprawnienia
         section(content, "Uprawnienia")
@@ -346,7 +346,7 @@ class MainActivity : Activity() {
         divider(perms)
         permRow(
             perms, a11yOk, "Ułatwienia dostępu",
-            "Pewne zatrzymanie gry. Jeśli opcja jest wyszarzona: Ustawienia → Aplikacje → DriftBeat → ⋮ → Zezwól na ustawienia z ograniczeniami"
+            "Pewne zatrzymanie Drifta. Jeśli opcja jest wyszarzona: Ustawienia → Aplikacje → DriftBeat → ⋮ → Zezwól na ustawienia z ograniczeniami"
         ) {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
@@ -355,7 +355,7 @@ class MainActivity : Activity() {
         section(content, "Test")
         val test = card(content)
         fullWidth(test, styledButton("Uruchom teraz", true) { Launcher.run(this) }, 8)
-        fullWidth(test, styledButton("Zatrzymaj grę teraz", false) { Launcher.stopDrift(this) }, 8)
+        fullWidth(test, styledButton("Zatrzymaj Drift teraz", false) { Launcher.stopDrift(this) }, 8)
         space(test, 4)
 
         content.addView(tv("DriftBeat v${BuildConfig.VERSION_NAME}", 11f, cDim).apply {
@@ -388,14 +388,14 @@ class MainActivity : Activity() {
             .show()
     }
 
-    /** Lista aplikacji z ikoną w launcherze; te z "drift" w nazwie na górze. */
+    /** Lista aplikacji z ikoną w launcherze; Drift i podobne na górze. */
     private fun pickApp() {
         val all = Launcher.launchableApps(this)
         val list = all.filter { Launcher.isDriftLike(it) } + all.filterNot { Launcher.isDriftLike(it) }
-        val names = (listOf("Automatycznie (szukaj „drift”)") +
+        val names = (listOf("Automatycznie (Drift)") +
             list.map { (if (Launcher.isDriftLike(it)) "🏁 " else "") + it.label }).toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle("Wybierz grę")
+            .setTitle("Wybierz aplikację")
             .setItems(names) { _, which ->
                 p.driftPkg = if (which == 0) "" else list[which - 1].pkg
                 refresh()

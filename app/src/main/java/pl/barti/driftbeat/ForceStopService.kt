@@ -128,7 +128,7 @@ class ForceStopService : AccessibilityService() {
         val root = rootInActiveWindow ?: return
 
         if (clickedAt == 0L) {
-            // Krok 1: ekran informacji o aplikacji. Klikamy tylko, jeśli widać nazwę naszej gry.
+            // Krok 1: ekran informacji o aplikacji. Klikamy tylko, jeśli widać nazwę naszej aplikacji.
             if (pendingLabel.isNotEmpty() && root.findAccessibilityNodeInfosByText(pendingLabel).isEmpty()) return
             val btn = findById(root, "com.android.settings:id/right_button")
                 ?: find(root, STOP_TEXTS)

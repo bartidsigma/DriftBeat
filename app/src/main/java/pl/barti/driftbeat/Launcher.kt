@@ -18,12 +18,14 @@ import android.view.WindowManager
 
 object Launcher {
     const val SPOTIFY = "com.spotify.music"
+    // Własna aplikacja użytkownika "Drift" (repo bartidsigma/drift): nakładka na Spotify.
+    const val DRIFT = "com.skin.widgets"
     const val TOTAL_MS = 6500L
     const val STOP_MS = 12000L
 
     class AppInfo(val pkg: String, val label: String)
 
-    // ------------------------------------------------------------ wykrywanie gry
+    // ------------------------------------------------------------ wykrywanie Drifta
 
     /** Aplikacje z ikoną w launcherze (widoczność zapewnia <queries> w manifeście). */
     fun launchableApps(ctx: Context): List<AppInfo> {
@@ -37,14 +39,14 @@ object Launcher {
     }
 
     fun isDriftLike(a: AppInfo) =
-        a.label.contains("drift", ignoreCase = true) || a.pkg.contains("drift", ignoreCase = true)
+        a.pkg == DRIFT || a.label.contains("drift", ignoreCase = true) || a.pkg.contains("drift", ignoreCase = true)
 
-    /** Wybrana ręcznie aplikacja, a gdy jej brak (albo odinstalowana) pierwsza z "drift" w nazwie. */
+    /** Wybrana ręcznie aplikacja, potem znany pakiet Drifta, a na końcu pierwsza z "drift" w nazwie. */
     fun driftApp(ctx: Context): AppInfo? {
         val apps = launchableApps(ctx)
         val chosen = Prefs(ctx).driftPkg
         if (chosen.isNotEmpty()) apps.firstOrNull { it.pkg == chosen }?.let { return it }
-        return apps.firstOrNull { isDriftLike(it) }
+        return apps.firstOrNull { it.pkg == DRIFT } ?: apps.firstOrNull { isDriftLike(it) }
     }
 
     // ------------------------------------------------------------ okienko 1x1
@@ -89,7 +91,7 @@ object Launcher {
         val overlay = addOverlay(app)
         val drift = if (p.drift) driftApp(app) else null
 
-        // Najpierw Spotify (muzyka gra w tle), potem gra na pierwszym planie.
+        // Najpierw Spotify (muzyka gra w tle), potem Drift na pierwszym planie.
         // Przerwy dają każdej aplikacji czas, żeby wstała.
         if (p.spotify) h.post { open(app, SPOTIFY) }
         if (drift != null) h.postDelayed({ open(app, drift.pkg) }, 1500)
@@ -98,10 +100,10 @@ object Launcher {
         h.postDelayed({ removeOverlay(app, overlay) }, TOTAL_MS - 500)
     }
 
-    // ------------------------------------------------------------ zamknięcie gry
+    // ------------------------------------------------------------ zamknięcie Drifta
 
     /**
-     * Zatrzymanie gry, dwustopniowo:
+     * Zatrzymanie Drifta, dwustopniowo:
      * 1) prośba do systemu o ubicie procesów w tle (działa, gdy nie ma usługi pierwszoplanowej),
      * 2) kliknięcie "Wymuś zatrzymanie" w Ustawieniach przez ForceStopService.
      *

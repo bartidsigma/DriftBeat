@@ -36,13 +36,14 @@ class Prefs(ctx: Context) {
         get() = bool("drift", true)
         set(v) { sp.edit().putBoolean("drift", v).apply() }
 
-    /** Pusty = szukaj automatycznie aplikacji z "drift" w nazwie. */
+    /** Pusty = Drift (com.skin.widgets), a gdy go brak aplikacja z "drift" w nazwie. */
     var driftPkg: String
         get() = str("driftPkg")
         set(v) { sp.edit().putString("driftPkg", v).apply() }
 
+    // Domyślnie wyłączone: Drift ma widgety i wyłącznik czasowy, które po "Wymuś zatrzymanie" przestałyby działać.
     var stopDrift: Boolean
-        get() = bool("stopDrift", true)
+        get() = bool("stopDrift", false)
         set(v) { sp.edit().putBoolean("stopDrift", v).apply() }
 
     var wakeScreen: Boolean
